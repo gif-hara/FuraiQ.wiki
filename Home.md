@@ -25,29 +25,39 @@ Welcome to the FuraiQ wiki!
     1. YY
     1. ZZ
     1. WW
+- Q. 使い捨て刀を装備している時に桃まんを食べて攻撃した場合、修正値は下がらない
+    - はい
 
 ## 設計
 - IQuiz
     - public string Message; // 問題文
     - public List<QuizOption> Options; // 選択肢
+    - public bool IsCollect(IEnumerable<int> selectedOptionIndexies); // 全ての選択肢を正解したか
 - QuizOption
     - public bool IsCorrect;
     - public string Name;
 - IQuizBuilder
     - public IQuiz Build(); // クイズを作り出す
-- BinaryQuizBuilder : IQuizBuilder
+- QuizBuilder : ScriptableObject, IQuizBuillder
+- BinaryQuizBuilder : QuizBuilder
     - [SerializeField] private string message;
     - [SerializeField] private QuizOption leftOption;
     - [SerializeField] private QuizOption rightOption;
-- BasicQuizBuilder : IQuizBuilder
+- BasicQuizBuilder : QuizBuilder
     - [SerializeField] private string message;
     - [SerializeField] private string correctOptionName;
     - [SerializeField] private List<string> incorrectOptionNames;
     - [SerializeField] int optionNumberMin;
     - [SerializeField] int optionNumberMax;
-- MultiCorrectQuizBuilder : IQuizBuilder
+- MultiCorrectQuizBuilder : QuizBuilder
     - [SerializeField] private string message;
     - [SerializeField] private List<string> correctOptionNames;
     - [SerializeField] private List<string> incorrectOptionNames;
     - [SerializeField] int optionNumberMin;
     - [SerializeField] int optionNumberMax;
+- PriceGuessQuizBuilder : QuizBuilder
+    - [SerializeField] private string messageFormat;
+    - [SerializeField] private ItemMasterData targetItemMasterData;
+    - [SerializeField] int optionNumberMin;
+    - [SerializeField] int optionNumberMax;
+
