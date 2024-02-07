@@ -26,3 +26,28 @@ Welcome to the FuraiQ wiki!
     1. ZZ
     1. WW
 
+## 設計
+- IQuiz
+    - public string Message; // 問題文
+    - public List<QuizOption> Options; // 選択肢
+- QuizOption
+    - public bool IsCorrect;
+    - public string Name;
+- IQuizBuilder
+    - public IQuiz Build(); // クイズを作り出す
+- BinaryQuizBuilder : IQuizBuilder
+    - [SerializeField] private string message;
+    - [SerializeField] private QuizOption leftOption;
+    - [SerializeField] private QuizOption rightOption;
+- BasicQuizBuilder : IQuizBuilder
+    - [SerializeField] private string message;
+    - [SerializeField] private string correctOptionName;
+    - [SerializeField] private List<string> incorrectOptionNames;
+    - [SerializeField] int optionNumberMin;
+    - [SerializeField] int optionNumberMax;
+- MultiCorrectQuizBuilder : IQuizBuilder
+    - [SerializeField] private string message;
+    - [SerializeField] private List<string> correctOptionNames;
+    - [SerializeField] private List<string> incorrectOptionNames;
+    - [SerializeField] int optionNumberMin;
+    - [SerializeField] int optionNumberMax;
