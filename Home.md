@@ -87,6 +87,14 @@ Welcome to the FuraiQ wiki!
     - A. ギタンを盗んだ場合、2倍速になる。
     - ガマグッチの場合は2回盗むことが出来る。
 
+## メモ
+- 例題作っていくとキリが無いのである程度カテゴリ分けて作れそう
+- モンスター問題
+    - 例）マムルに関する問題です。正しいものを選択しなさい。
+        - A. 特技はなにもない。
+        - 火を吐いて対象に20ダメージを与える。
+        - ちからを下げる毒を持っている。
+        - シレンの装備品の修正値を下げる。
 
 
 ## 設計
@@ -121,4 +129,11 @@ Welcome to the FuraiQ wiki!
     - [SerializeField] private ItemMasterData targetItemMasterData;
     - [SerializeField] int optionNumberMin;
     - [SerializeField] int optionNumberMax;
+- MonsterData
+    - string name
+    - int strength;
+    - int defense;
+    - int speed;
+    - string[] skillDescription;
+    - string[] fakeDescription;
 
